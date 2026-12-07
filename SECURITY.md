@@ -13,7 +13,7 @@ Use this table to get the supported version of the project and its security stat
 If you discover a security vulnerability in this project, please report it responsibly by:
 
 1. **Do not** create a public issue about the vulnerability
-2. **Do** send an email to security@2048game.local with a detailed description of the issue
+2. **Do** send an email to codelab.italia@gmail.com with a detailed description of the issue
 3. Include as much information as possible:
    - Type of vulnerability
    - Affected components or files
@@ -33,7 +33,7 @@ This project follows these security practices:
 
 ## Preferred Reporting Method
 
-Please report security issues directly via email to security@2048game.local. We will acknowledge receipt within 48 hours and will aim to provide a preliminary response within 5 business days.
+Please report security issues directly via email to codelab.italia@gmail.com. We will acknowledge receipt within 48 hours and will aim to provide a preliminary response within 5 business days.
 
 ## Public Disclosure
 
