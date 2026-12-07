@@ -1,6 +1,9 @@
 namespace _2048.Core;
 
-public class MoveDirection
+public enum MoveDirection
 {
-    
+    Up,
+    Down,
+    Left,
+    Right
 }
