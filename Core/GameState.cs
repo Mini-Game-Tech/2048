@@ -1,10 +1,31 @@
 namespace _2048.Core;
 
+public enum ScreenMode
+{
+    MainMenu,
+    Playing,
+    HowToPlay,
+    Options
+}
+
 public enum GameStatus
 {
     Playing,
     Won,
     GameOver
+}
+
+public enum ColorThemeMode
+{
+    Classic,
+    Midnight
+}
+
+public class GameSettings
+{
+    public int GridSize { get; set; } = 4;
+    public ColorThemeMode ThemeMode { get; set; } = ColorThemeMode.Classic;
+    public bool ShowControlsHint { get; set; } = true;
 }
 
 public class GameState

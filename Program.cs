@@ -1,3 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using _2048;
 
-Console.WriteLine("Hello, World!");
+var game = new GameController();
+game.Run();

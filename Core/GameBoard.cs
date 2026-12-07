@@ -2,16 +2,21 @@ namespace _2048.Core;
 
 public class GameBoard
 {
-    public const int Size = 4;
     public const int WinningTile = 2048;
 
     private readonly Random _random;
-    private readonly int[,] _grid = new int[Size, Size];
+    private int[,] _grid;
 
+    public int Size { get; }
     public GameState State { get; } = new();
 
-    public GameBoard(int? seed = null)
+    public GameBoard(int size = 4, int? seed = null)
     {
+        if (size < 3 || size > 6)
+            throw new ArgumentOutOfRangeException(nameof(size), "La dimensione della griglia deve essere tra 3 e 6.");
+
+        Size = size;
+        _grid = new int[Size, Size];
         _random = seed.HasValue ? new Random(seed.Value) : new Random();
         Reset();
     }
@@ -24,7 +29,7 @@ public class GameBoard
 
     public void Reset()
     {
-        Array.Clear(_grid, 0, _grid.Length);
+        _grid = new int[Size, Size];
         State.ResetForNewGame();
 
         SpawnRandomTile();
@@ -89,7 +94,6 @@ public class GameBoard
 
     private (int[] Line, bool Changed, int PointsEarned, bool ReachedWin) SlideAndMergeLine(int[] line)
     {
-        // 1. Compatta verso l'inizio dell'array (indice 0) rimuovendo gli zeri
         int[] compacted = new int[Size];
         int writeIndex = 0;
         bool changed = false;
@@ -107,7 +111,6 @@ public class GameBoard
             }
         }
 
-        // 2. Fonde coppie adiacenti uguali (una sola fusione per tessera per turno)
         int pointsEarned = 0;
         bool reachedWin = false;
 
@@ -128,7 +131,6 @@ public class GameBoard
             }
         }
 
-        // 3. Ricompatta dopo le fusioni
         int[] finalLine = new int[Size];
         writeIndex = 0;
         for (int i = 0; i < Size; i++)
@@ -228,7 +230,7 @@ public class GameBoard
         return false;
     }
 
-    private static void ValidateIndex(int row, int col)
+    private void ValidateIndex(int row, int col)
     {
         if (row < 0 || row >= Size || col < 0 || col >= Size)
         {
